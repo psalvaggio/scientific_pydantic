@@ -25,7 +25,7 @@ classifiers = [
     "Topic :: Scientific/Engineering",
     "Typing :: Typed",
 ]
-requires-python = ">=3.10"
+requires-python = ">=3.11, <3.16"
 dependencies = [
     "pydantic>=2",
 ]
@@ -43,6 +43,7 @@ dev = [
     "mkdocs-literate-nav>=0.6.2",
     "mkdocs-material>=9.7.2",
     "mkdocstrings[python]>=1.0.3",
+    "nox>=2026.12.24",
     "numpy>=2.2.6",
     "prek>=0.2.25",
     "pyproj>=3.7.1",
