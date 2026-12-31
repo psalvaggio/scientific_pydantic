@@ -125,7 +125,7 @@ def make_core_schema(
                 core_schema.with_info_before_validator_function
                 if _takes_info_param(encoding.before_validator)
                 else core_schema.no_info_before_validator_function
-            )(
+            )(  # type: ignore[no-matching-overload]
                 encoding.before_validator,  # type: ignore[bad-argument-type]
                 is_dtype,
                 json_schema_input_schema=encoding.json_schema,

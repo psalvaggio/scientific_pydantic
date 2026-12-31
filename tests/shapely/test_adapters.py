@@ -338,7 +338,9 @@ def test_wkt_list_deserialization() -> None:
     class Model(pydantic.BaseModel):
         waypoints: list[ty.Annotated[shapely.Point, GeometryAdapter()]]
 
-    model = Model(waypoints=["POINT (0 1)", "POINT (2 3)", "POINT (4 5)"])
+    model = Model(
+        waypoints=["POINT (0 1)", "POINT (2 3)", "POINT (4 5)"],  # type: ignore[bad-argument-type]
+    )
     assert len(model.waypoints) == 3
     assert all(isinstance(p, shapely.Point) for p in model.waypoints)
     npt.assert_array_equal(

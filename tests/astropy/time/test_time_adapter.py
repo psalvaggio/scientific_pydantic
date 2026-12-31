@@ -1,6 +1,6 @@
 """Unit tests for time_adapter.py"""
 
-import datetime
+import datetime as dt
 import typing as ty
 
 import astropy.units as u
@@ -142,7 +142,7 @@ def test_mask_error() -> None:
         Time(2024.5, format="jyear", scale="utc"),
         # --- Datetime object ---
         Time(
-            datetime.datetime.fromisoformat("2024-03-20T09:06:00"),
+            dt.datetime.fromisoformat("2024-03-20T09:06:00"),
             format="datetime",
             scale="utc",
         ),  # spring equinox ~2024

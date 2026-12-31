@@ -107,20 +107,18 @@ def test_json_schema() -> None:
 
 def test_datetime_timedelta() -> None:
     """Make a heterogenuous slice"""
-    import datetime
+    import datetime as dt
 
     class Model(pydantic.BaseModel):
-        s: ty.Annotated[
-            slice, SliceAdapter(datetime.datetime, step_type=datetime.timedelta)
-        ]
+        s: ty.Annotated[slice, SliceAdapter(dt.datetime, step_type=dt.timedelta)]
 
     x = Model(
         s=("2026-01-02T01:00:00", "2026-01-03T02:00:00", "PT2H1M"),  # type: ignore[bad-argument-type]
     )
 
-    assert x.s.start == datetime.datetime.fromisoformat("2026-01-02T01:00:00")
-    assert x.s.stop == datetime.datetime.fromisoformat("2026-01-03T02:00:00")
-    assert x.s.step == datetime.timedelta(seconds=7260)
+    assert x.s.start == dt.datetime.fromisoformat("2026-01-02T01:00:00")
+    assert x.s.stop == dt.datetime.fromisoformat("2026-01-03T02:00:00")
+    assert x.s.step == dt.timedelta(seconds=7260)
 
 
 def test_union_members() -> None:
