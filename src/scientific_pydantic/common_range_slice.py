@@ -23,7 +23,8 @@ class StartStopStepAdapters:
         step_type: Hashable = UNSET,
     ) -> None:
         adapters = {
-            t: pydantic.TypeAdapter(t)
+            # Use TypeForm when py315 is minimum
+            t: pydantic.TypeAdapter(t)  # type: ignore[bad-argument-type]
             for t in {default_type, start_type, stop_type, step_type}
             if t is not UNSET
         }

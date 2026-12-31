@@ -7,7 +7,7 @@ All tooling is managed with `uv` linting/formatting with `ruff`, docs with
 
 ## Language & runtime
 
-- Python >=3.10
+- Python >=3.11, <3.16
 - Code must pass `ruff check` and `ruff format` with no diagnostics. Use
   `# noqa: <CODE>` only when genuinely unavoidable, always include the rule
   code (e.g. `# noqa: PLR2004`).
